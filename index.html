@@ -12701,14 +12701,14 @@ p.innerHTML=`<div class="row"><button onclick="home()">‹ Поиск</button><s
 <small>Учебная схема · сверяйте повороты на месте</small><div><div class="arrow" style="transform:${title.includes('налево')?'scaleX(-1)':title.includes('Спуститесь')?'rotate(180deg)':'none'}">${ic(icon,46)}</div></div>
 <h1>${title}</h1><p>${desc}</p>${list[n+1]?'<div class="next">Затем · '+list[n+1][2]+'</div>':''}
 <div class="progress">${list.map((_,i)=>'<i class="'+(i<=n?'done':'')+'"></i>').join('')}</div>
-<div class="row"><small>Шаг ${n+1} из ${list.length} · ${N[route[idx]].f} эт.</small><button aria-label="Прослушать" onclick="voice()">${ic('Volume2')}</button><button class="link" onclick="all()">Все шаги</button></div>
+<div class="row"><small>Шаг ${n+1} из ${list.length} · ${N[route[idx]].f} эт.</small><button aria-label="Прослушать" onclick="voice()">${ic('Volume2')}</button><button class="link" onclick="showAllSteps()">Все шаги</button></div>
 <button class="primary" onclick="next()">${j===idx?'Я на месте':'Следующий шаг'} ${ic('ArrowRight')}</button>
 <button class="secondary" onclick="scan()">${ic('ScanLine')} Я в другом месте</button>
 <div class="row">${n?'<button onclick="idx='+list[n-1][0]+';render()">Назад</button>':''}<button onclick="level(N[route[idx]].f);expand()">Схема</button><button onclick="keys()">Ключ</button></div>`}
 function next(){let j=instructions(idx)[0];if(j===idx){window.speechSynthesis?.cancel();via=false;active=false;storeState();p.innerHTML='<div><span class="arrow">'+ic('Check',45)+'</span></div><h1>Вы на месте!</h1><p>'+loc(goal)+'</p><br><button class="primary" onclick="[goal,start]=[start,goal];via=false;home()">Обратный путь</button><button class="secondary" onclick="start=goal;via=false;home();choose()">Новая цель</button>';return}
 idx=j;render()}
 function preview(){selectView('cards');$('map').scrollIntoView({block:'nearest',behavior:'smooth'})}
-function all(){pop('Все шаги',steps().map(([i,j,t,d],n)=>`<button class="item" onclick="idx=${i};active=true;m.close();render()"><div>${n+1}. ${t}<br><small>${d}</small></div></button>`).join(''))}
+function showAllSteps(){pop('Все шаги',steps().map(([i,j,t,d],n)=>`<button class="item" onclick="idx=${i};active=true;m.close();render()"><div>${n+1}. ${t}<br><small>${d}</small></div></button>`).join(''))}
 function keys(){pop('Ключи от аудиторий','<p>Вахта в модели — в холле первого этажа. Ключ может быть у предыдущего преподавателя. Уточните место выдачи и наличие у дежурного.</p><button class="secondary" onclick="m.close();via=true;begin()">Построить через вахту</button>')}
 const refs={
  dept:['ИЭФ · контакты','https://miit-ief.ru/contacts/','Учебный отдел, кабинеты по курсам, часы работы и кабинет 3305.'],
@@ -12748,7 +12748,7 @@ function titleFor(k){if(toilet(k))return 'Туалет у Л1 · '+(k.endsWith('
  if(k==='1D')return 'Гардероб · условно'
  if(k==='3C')return 'Напротив 3310'
  if(k==='1K')return 'Выдача ключей · условно'
- return places[k]?.[0]||outside[k]?.[0]||(capacity[k]?'BYOD · '+capacity[k]+' мест':k==='1K'?'Вахта · ориентир':k[1]==='L'?'Лестница '+k[2]:/[PG]/.test(k)?'Переход · архив':'')}
+ return places[k]?.[0]||outside[k]?.[0]||(capacity[k]?'BYOD · '+capacity[k]+([2,3,4].includes(capacity[k]%10)&&![12,13,14].includes(capacity[k]%100)?' места':' мест'):k==='1K'?'Вахта · ориентир':k[1]==='L'?'Лестница '+k[2]:/[PG]/.test(k)?'Переход · архив':'')}
 function detail(k){
  let v=places[k]||outside[k],s=v?'<p>'+v[2]+' '+cite(v[1])+'</p>':''
  if(toilet(k))s+='<p>Выйдите с лестницы Л1 и сразу поверните налево. Сначала женский туалет, за ним мужской. На этом этаже отметку можно выбрать как цель.</p>'
